@@ -1,10 +1,20 @@
 name: ibm-personal
 description: Personal repositories at IBM
 parent: dev-secure
+# These repos are cloned at the same paths they have on the host, not at the
+# usual short ~/<name>. Several of them hold symlinks into the activity-report
+# repo, and a symlink target is stored verbatim: an absolute one would carry
+# the host's home directory, and a relative one only resolves if the layout
+# around it matches. Mirroring the host layout lets relative links work in both
+# places.
 repos:
   - host-source: ~/Documents/developer_certification
-    path: ~/developer_certification
+    path: ~/Documents/developer_certification
   - host-source: ~/Documents/ai_budget
-    path: ~/ai_budget
+    path: ~/Documents/ai_budget
   - host-source: ~/Documents/goals
-    path: ~/goals
+    path: ~/Documents/goals
+  - host-source: ~/.local/share/activity-report
+    path: ~/.local/share/activity-report
+    # Shorthand for reaching the repo by hand; the links above don't use it.
+    prime: ln -sfn ~/.local/share/activity-report ~/activity-report
