@@ -4,4 +4,4 @@ parent: dev
 repos:
   - url: https://github.com/hibernate/hibernate-validator.git
     path: ~/hibernate-validator
-    prime: mvn -B package -DskipTests
+    prime: ./mvnw -B package -DskipTests

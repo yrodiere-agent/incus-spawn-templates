@@ -4,20 +4,22 @@ parent: dev
 repos:
   - url: https://github.com/quarkusio/quarkus-github-lottery.git
     path: ~/lottery
-    prime: mvn -B clean install -DskipTests
+    prime: ./mvnw -B clean install -DskipTests
   - url: https://github.com/quarkusio/quarkus-github-bot.git
     path: ~/bot
-    prime: mvn -B clean install -DskipTests
+    prime: ./mvnw -B clean install -DskipTests
   - url: https://github.com/quarkusio/search.quarkus.io.git
     path: ~/search
     # Does not work for some reason
-    #prime: mvn clean install -DskipTests
+    #prime: ./mvnw clean install -DskipTests
   - url: https://github.com/quarkiverse/quarkus-github-action.git
     path: ~/github-action
-    prime: mvn -B clean install -DskipTests
+    prime: ./mvnw -B clean install -DskipTests
   - url: https://github.com/quarkiverse/quarkus-github-app.git
     path: ~/github-app
+    # This repository does not ship a Maven wrapper.
     prime: mvn -B clean install -DskipTests
   - url: https://github.com/quarkiverse/quarkus-github-api.git
     path: ~/github-api
+    # This repository does not ship a Maven wrapper.
     prime: mvn -B clean install -DskipTests
