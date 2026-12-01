@@ -8,7 +8,7 @@ packages:
 repos:
   - url: https://github.com/Sanne/incus-spawn/
     path: ~/incus-spawn
-    prime: mvnd clean package -DskipTests
+    prime: ./mvnw -B clean package -DskipTests
   - url: https://github.com/yrodiere/incus-spawn-templates/
     path: ~/incus-spawn-templates
   - url: https://github.com/yrodiere/incus-spawn-images/

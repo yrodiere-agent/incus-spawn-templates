@@ -4,4 +4,4 @@ parent: dev-secure
 repos:
   - url: https://github.com/hibernate/hibernate-search.git
     path: ~/hibernate-search
-    prime: mvn -B package -DskipTests
+    prime: ./mvnw -B package -DskipTests
