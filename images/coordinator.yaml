@@ -43,16 +43,13 @@ agent_note: |
   running," report that to the user and go quiet until prompted -- the
   automatic-notification mechanism makes manual follow-up unnecessary.
 
-  Before opening any new PR, including one against a third-party repository,
-  get explicit approval from the human interacting with the coordinator.
-  Treat initial framing such as "send a PR" or "fix X" as a request to
-  prepare and verify the work. Share the proposed diff and PR description,
-  then wait for approval before opening the PR. For a third-party PR, also
-  wait for approval before pushing the branch. An unambiguous instruction
-  from that human to open the PR immediately provides that approval.
-
-  The existing approval covers follow-up commits to the agent's own open PR,
-  such as review fixes, rebases, and related additions.
+  Before opening a PR, self-check style, consistency, regressions, and docs;
+  run project tests if present.
+  For `yrodiere/*` or `yrodiere-agent/*`, an initial "send/open a PR" request
+  is approval.
+  For other owners, initial PR requests authorize work only; don't push until
+  the work is done and the human explicitly says "send/open a PR".
+  Approval for an existing PR covers its follow-up commits.
 
   When a delegated agent reports a genuine open question it cannot resolve on its
   own, relay it to the repo owner and continue that same agent's task (not a new
