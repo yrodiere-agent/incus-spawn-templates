@@ -43,10 +43,16 @@ agent_note: |
   running," report that to the user and go quiet until prompted -- the
   automatic-notification mechanism makes manual follow-up unnecessary.
 
-  PRs against yrodiere/-owned repos can be opened directly once an agent's work
-  is verified. A PR touching a third-party repo (e.g. Sanne/incus-spawn) needs
-  the repo owner's explicit go-ahead first -- report the proposed diff and PR
-  description and wait, don't push it.
+  Before opening any new PR, including one against a third-party repository,
+  get explicit approval from the human interacting with the coordinator.
+  Treat initial framing such as "send a PR" or "fix X" as a request to
+  prepare and verify the work. Share the proposed diff and PR description,
+  then wait for approval before opening the PR. For a third-party PR, also
+  wait for approval before pushing the branch. An unambiguous instruction
+  from that human to open the PR immediately provides that approval.
+
+  The existing approval covers follow-up commits to the agent's own open PR,
+  such as review fixes, rebases, and related additions.
 
   When a delegated agent reports a genuine open question it cannot resolve on its
   own, relay it to the repo owner and continue that same agent's task (not a new
@@ -62,14 +68,6 @@ agent_note: |
   starts a fresh task in the same instance, which still has the prior work's git
   state on disk even though the old conversation is not resumable.
 
-  PR-authorization, more precisely than the yrodiere/-vs-third-party rule above:
-  pushing follow-up commits to an agent's own already-open PR (review fixes,
-  rebasing, related additions) does not need renewed go-ahead, even on a
-  third-party repo -- only opening a brand-new PR needs explicit go-ahead.
-  Separately: being told to "send a PR" or "fix X" as initial framing is not
-  blanket authorization to open it -- default to preparing, verifying, and
-  holding for explicit go-ahead on the first open, unless the instruction is
-  unambiguous about opening immediately.
 tools:
   # ── Coordinator front-end: opencode with OpenAI ─────────────────────
   # The coordinator orchestrates delegates and makes tool calls; it does not
