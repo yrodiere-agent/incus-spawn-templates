@@ -1,6 +1,6 @@
 name: incus-spawn-container
 description: No-VM dev of Incus Spawn (isx)
-parent: dev
+parent: dev-minimal
 packages:
   - copr-cli
   - lxc-devel

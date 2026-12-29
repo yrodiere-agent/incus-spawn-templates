@@ -6,6 +6,9 @@ tools:
   - code-assistant:
       default: bob
       choices: bob
+  - bob:
+      max-session-turns: 0
+      compression-threshold: "0.6"
 env:
   - name: GIT_AUTHOR_EMAIL
     value: yrodiere@ibm.com
