@@ -1,6 +1,10 @@
 name: dev-base
 description: Base for dev, with the slow, hopefully rarely-updated part of setup.
 parent: tpl-minimal
+agent_note: |
+  Before starting work in each Git repository, fetch the latest main (or the
+  repository's default branch) from its canonical remote. Use the fetched
+  revision as the base for new work. Instance checkouts can be days old.
 mask_services: [tmp.mount]
 tools:
   #- tmux

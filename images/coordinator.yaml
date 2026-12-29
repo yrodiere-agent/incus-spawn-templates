@@ -2,6 +2,10 @@ name: coordinator
 description: Lightweight coordinator for driving work across isx instances
 parent: tpl-minimal
 agent_note: |
+  Before starting work in each Git repository, fetch the latest main (or the
+  repository's default branch) from its canonical remote. Use the fetched
+  revision as the base for new work. Instance checkouts can be days old.
+
   Coordinator workflow conventions:
 
   Never list a PR as needing review once it is merged or closed -- drop it from
