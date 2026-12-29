@@ -4,6 +4,7 @@ packages:
   - uv
   - python3.13-devel
   - gcc
+  - diffutils
   - nodejs
   - npm
   - SDL2
@@ -13,7 +14,14 @@ packages:
 run_as_user:
   - uv tool install --python 3.13 pebble-tool
   - '"$HOME/.local/bin/pebble" sdk install latest'
-  - '"$HOME/.local/bin/pebble" sdk include-path emery'
+  # Waf extracts a shared library on first use. Prime it before concurrent builds.
+  - |
+    set -eu
+    include_dir=$("$HOME/.local/bin/pebble" sdk include-path emery)
+    sdk_dir=$(dirname "$(dirname "$include_dir")")
+    if [ -f "$sdk_dir/waf" ]; then
+      python3 "$sdk_dir/waf" --version
+    fi
 env:
   - name: PATH
     value: /home/agentuser/.local/bin
