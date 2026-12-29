@@ -1,0 +1,9 @@
+name: pebble
+description: C watchapp and watchface development for Pebble Time 2
+parent: dev-minimal
+tools:
+  - pebble-sdk
+agent_note: |
+  Pebble Time 2 uses the emery platform.
+  Include emery in the app's targetPlatforms.
+  Run the app in a headless guest with pebble install --emulator emery --vnc.

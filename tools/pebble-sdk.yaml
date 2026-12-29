@@ -1,0 +1,22 @@
+name: pebble-sdk
+description: Pebble watchapp SDK and emulator
+packages:
+  - uv
+  - python3.13-devel
+  - gcc
+  - nodejs
+  - npm
+  - SDL2
+  - glib2
+  - pixman
+  - zlib
+run_as_user:
+  - uv tool install --python 3.13 pebble-tool
+  - '"$HOME/.local/bin/pebble" sdk install latest'
+  - '"$HOME/.local/bin/pebble" sdk include-path emery'
+env:
+  - name: PATH
+    value: /home/agentuser/.local/bin
+    strategy: prepend
+    separator: ":"
+verify: pebble --version
