@@ -7,3 +7,8 @@ agent_note: |
   Pebble Time 2 uses the emery platform.
   Include emery in the app's targetPlatforms.
   Run the app in a headless guest with pebble install --emulator emery --vnc.
+repos:
+  - url: https://github.com/yrodiere/diagface.git
+    path: ~/diagface
+  - url: https://github.com/yrodiere/event-alarm.git
+    path: ~/event-alarm
