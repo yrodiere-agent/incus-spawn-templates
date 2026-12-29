@@ -17,9 +17,6 @@ tools:
   - zsh
   - sdkman-mvnd
   - sdkman-jbang
-  - bob:
-      max-session-turns: 0
-      compression-threshold: "0.6"
   - gh
 packages:
   - tig
