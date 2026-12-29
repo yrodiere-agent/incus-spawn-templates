@@ -1,12 +1,16 @@
 name: pebble
-description: C watchapp and watchface development for Pebble Time 2
+description: Pebble watchapp and Android companion development for Pebble Time 2
 parent: dev-minimal
+type: kvm
 tools:
   - pebble-sdk
+  - android-sdk
 agent_note: |
   Pebble Time 2 uses the emery platform.
   Include emery in the app's targetPlatforms.
   Run the app in a headless guest with pebble install --emulator emery --vnc.
+  For Android device tests on Linux x86_64, start emulator -avd pebble-phone -no-window -no-audio -gpu software -no-snapshot, then wait for sys.boot_completed via adb.
+  Verify the official phone app connection, real calendar providers and vibration separately on paired devices.
 repos:
   - url: https://github.com/yrodiere/diagface.git
     path: ~/diagface

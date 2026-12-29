@@ -1,0 +1,42 @@
+name: android-sdk
+description: Android companion builds, device tests and headless API 36 emulator (Linux x86_64)
+requires:
+  - sdkman-java
+packages:
+  - curl
+  - unzip
+  - libX11
+  - libXcomposite
+  - libXcursor
+  - libXi
+  - libXrandr
+  - libxkbcommon
+  - libglvnd-glx
+  - pulseaudio-libs
+  - alsa-lib
+run_as_user:
+  - |
+    set -eu
+    export JAVA_HOME="$HOME/.sdkman/candidates/java/current"
+    sdk_root="$HOME/Android/Sdk"
+    staging=$(mktemp -d)
+    trap 'rm -rf "$staging"' EXIT
+    curl -fsSL --retry 3 https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip -o "$staging/tools.zip"
+    echo "7ec965280a073311c339e571cd5de778b9975026cfcbe79f2b1cdcb1e15317ee  $staging/tools.zip" | sha256sum -c -
+    mkdir -p "$sdk_root/cmdline-tools/latest"
+    unzip -q "$staging/tools.zip" -d "$staging"
+    cp -a "$staging/cmdline-tools/." "$sdk_root/cmdline-tools/latest/"
+    set +o pipefail  # yes exits on SIGPIPE when sdkmanager finishes reading.
+    yes | "$sdk_root/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$sdk_root" 'platform-tools' 'platforms;android-36' 'build-tools;36.0.0' 'emulator' 'system-images;android-36;google_apis;x86_64'
+    echo no | ANDROID_HOME="$sdk_root" "$sdk_root/cmdline-tools/latest/bin/avdmanager" create avd --force --name pebble-phone --package 'system-images;android-36;google_apis;x86_64' --device pixel_6
+  - |
+    source ~/.sdkman/bin/sdkman-init.sh
+    sdk install gradle 9.3.1
+env:
+  - name: ANDROID_HOME
+    value: /home/agentuser/Android/Sdk
+  - name: PATH
+    value: /home/agentuser/Android/Sdk/platform-tools:/home/agentuser/Android/Sdk/emulator:/home/agentuser/Android/Sdk/cmdline-tools/latest/bin:/home/agentuser/.sdkman/candidates/gradle/current/bin
+    strategy: prepend
+    separator: ":"
+verify: adb version && sdkmanager --version && emulator -list-avds | grep -Fx pebble-phone && gradle --version
